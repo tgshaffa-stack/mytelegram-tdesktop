@@ -172,12 +172,14 @@ jobs:
       - name: Fix wallet engine binding path.
         shell: bash
         run: |
-          SRC=$(find "$TBUILD" -name wallet_engine.cpp -print -quit)
+          SRC=$(find "$GITHUB_WORKSPACE/TBuild" -name wallet_engine.cpp -print -quit)
           echo "found cpp: $SRC"
+          if [ -z "$SRC" ]; then echo "wallet_engine.cpp not found"; exit 1; fi
           SRCDIR=$(dirname "$SRC")
-          mkdir -p "$LibrariesPath/tdesktop_rust/out/src/wallet_engine" "$LibrariesPath/tdesktop_rust/out/include/wallet_engine"
-          cp -r "$SRCDIR/." "$LibrariesPath/tdesktop_rust/out/src/wallet_engine/"
-          cp -r "$SRCDIR/." "$LibrariesPath/tdesktop_rust/out/include/wallet_engine/"
+          DEST="$GITHUB_WORKSPACE/TBuild/Libraries/win64/tdesktop_rust/out"
+          mkdir -p "$DEST/src/wallet_engine" "$DEST/include/wallet_engine"
+          cp "$SRCDIR"/* "$DEST/src/wallet_engine/"
+          cp "$SRCDIR"/* "$DEST/include/wallet_engine/"
 
       - name: Read configuration matrix.
         shell: bash
